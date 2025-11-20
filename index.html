@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Green Fest Ticketing | Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="image/Green Fest (6).png" type="image/png">
+  <style>
+    :root {
+      --bg-gradient: radial-gradient(circle at 18% 20%, rgba(16, 185, 129, 0.2), transparent 32%),
+                     radial-gradient(circle at 82% 10%, rgba(52, 211, 153, 0.22), transparent 30%),
+                     radial-gradient(circle at 50% 90%, rgba(52, 211, 153, 0.18), transparent 28%),
+                     #0a1510;
+      --orb-one: rgba(16, 185, 129, 0.22);
+      --orb-two: rgba(52, 211, 153, 0.16);
+      --orb-three: rgba(94, 234, 212, 0.15);
+      --text-primary: #f8fafc;
+      --text-secondary: #c7f9cc;
+      --card-bg: rgba(10, 25, 20, 0.65);
+      --card-border: rgba(209, 250, 229, 0.2);
+      --pill-bg: rgba(16, 185, 129, 0.12);
+      --pill-border: rgba(16, 185, 129, 0.35);
+      --input-bg: rgba(15, 23, 42, 0.75);
+      --input-border: rgba(209, 213, 219, 0.2);
+      --input-text: #f8fafc;
+      --input-placeholder: rgba(226, 232, 240, 0.85);
+      --accent: #10b981;
+    }
+    body.light {
+      --bg-gradient: radial-gradient(circle at 15% 20%, rgba(16, 185, 129, 0.15), transparent 35%),
+                     radial-gradient(circle at 80% 0%, rgba(34, 197, 94, 0.15), transparent 30%),
+                     radial-gradient(circle at 50% 100%, rgba(16, 185, 129, 0.12), transparent 45%),
+                     #f5f7fb;
+      --orb-one: rgba(110, 231, 183, 0.4);
+      --orb-two: rgba(52, 211, 153, 0.18);
+      --orb-three: rgba(74, 222, 128, 0.2);
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --card-bg: rgba(255, 255, 255, 0.92);
+      --card-border: rgba(15, 23, 42, 0.1);
+      --pill-bg: rgba(16, 185, 129, 0.08);
+      --pill-border: rgba(16, 185, 129, 0.25);
+      --input-bg: rgba(255, 255, 255, 0.95);
+      --input-border: rgba(15, 23, 42, 0.15);
+      --input-text: #0f172a;
+      --input-placeholder: rgba(71, 85, 105, 0.8);
+    }
+    body {
+      font-family: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+      background: var(--bg-gradient);
+      min-height: 100vh;
+      color: var(--text-primary);
+      transition: background 0.6s ease, color 0.3s ease;
+    }
+    .shell {
+      backdrop-filter: blur(12px);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+    }
+    .interface-section { animation: fadeIn 0.7s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    .theme-text { color: var(--text-primary); }
+    .theme-subtext { color: var(--text-secondary); }
+    .theme-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      color: var(--text-primary);
+    }
+    .pill, .theme-pill {
+      border: 1px solid var(--pill-border);
+      background: var(--pill-bg);
+      color: var(--text-secondary);
+    }
+    .theme-input {
+      background: var(--input-bg);
+      border: 1px solid var(--input-border);
+      color: var(--input-text);
+      transition: border 0.2s ease, box-shadow 0.2s ease;
+    }
+    .theme-input::placeholder { color: var(--input-placeholder); }
+    .theme-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.25);
+    }
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.6rem 1.2rem;
+      border-radius: 9999px;
+      border: 1px solid var(--card-border);
+      background: var(--card-bg);
+      color: var(--text-primary);
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: background 0.3s ease, border 0.3s ease, color 0.3s ease;
+    }
+    .theme-toggle:hover {
+      border-color: var(--accent);
+      color: var(--text-primary);
+    }
+    .orb {
+      border-radius: 9999px;
+      filter: blur(120px);
+      position: absolute;
+    }
+    .orb-one { background: var(--orb-one); }
+    .orb-two { background: var(--orb-two); }
+    .orb-three { background: var(--orb-three); }
+    .theme-ghost-button {
+      border: 1px solid var(--card-border);
+      background: transparent;
+      color: var(--text-primary);
+      padding: 0.5rem 1rem;
+      border-radius: 0.9rem;
+      transition: background 0.2s ease, border 0.2s ease;
+    }
+    .theme-ghost-button:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: var(--accent);
+    }
+    .theme-modal {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      color: var(--text-primary);
+    }
+    .brand-logo {
+      height: 56px;
+      width: 56px;
+      border-radius: 16px;
+      object-fit: cover;
+      border: 1px solid var(--card-border);
+      background: rgba(255, 255, 255, 0.05);
+      padding: 0.4rem;
+    }
+    .brand-logo-small {
+      height: 36px;
+      width: 36px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 1px solid var(--card-border);
+      background: rgba(255, 255, 255, 0.05);
+      padding: 0.25rem;
+    }
+    th {
+      text-transform: uppercase;
+      font-size: 0.75rem;
+      letter-spacing: 0.04em;
+    }
+  </style>
+</head>
+<body class="relative">
+  <div class="absolute inset-0 pointer-events-none">
+    <div class="orb orb-one -left-20 top-10 w-60 h-60"></div>
+    <div class="orb orb-two right-10 top-20 w-72 h-72"></div>
+    <div class="orb orb-three -right-20 bottom-10 w-80 h-80"></div>
+  </div>
+
+  <main class="relative max-w-6xl mx-auto px-6 py-12 space-y-10">
+    <header class="flex flex-col gap-3 theme-text drop-shadow-sm">
+      <div class="flex flex-wrap items-start justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <img src="image/Green Fest (6).png" alt="Green Fest logo" class="brand-logo">
+          <div>
+            <p class="text-sm uppercase tracking-[0.2em] theme-subtext">Green University</p>
+            <h1 class="text-3xl md:text-4xl font-semibold">Green Fest Ticket Sellers Record</h1>
+          </div>
+        </div>
+        <button id="theme-toggle" type="button" class="theme-toggle">
+          <span class="toggle-icon">🌙</span>
+          <span class="toggle-label">Dark mode</span>
+        </button>
+      </div>
+      <p class="max-w-3xl theme-subtext text-lg leading-relaxed">
+        Streamlined authentication, smart ticket allocation, and role-based oversight for Green Fest. Login to coordinate sellers, manage attendees, and keep lines moving.
+        If any Problem, Please Contact with 
+        Hasebul Hasan: 0172983###5
+        Zeko : 0173###0606
+        Riyad : 01833662244
+      
+      </p>
+    </header>
+
+    <!-- Message Box -->
+    <div id="message-box" class="fixed top-5 right-5 px-4 py-3 rounded-xl text-white z-50 shadow-lg hidden"></div>
+
+    <!-- Login Section -->
+    <section id="login-interface" class="interface-section">
+      <div class="flex justify-center">
+        <form id="login-form" class="shell theme-card rounded-2xl p-8 w-full max-w-xl">
+          <div class="flex items-start justify-between mb-6">
+            <div>
+              <p class="text-sm uppercase tracking-[0.2em] theme-subtext">Access</p>
+              <h3 class="text-2xl font-semibold">Login to continue</h3>
+            </div>
+            <div class="rounded-full theme-pill px-3 py-1 text-xs uppercase tracking-[0.2em]">Secure</div>
+          </div>
+          <div class="mb-5">
+            <label class="block text-sm font-medium theme-subtext mb-2">Username</label>
+            <input type="text" name="username" required title="Username" placeholder="Enter your username"
+                   class="w-full px-4 py-3 rounded-xl theme-input shadow-sm">
+          </div>
+          <div class="mb-6">
+            <label class="block text-sm font-medium theme-subtext mb-2">Password</label>
+            <input type="password" name="password" required title="Password" placeholder="Enter your password"
+                   class="w-full px-4 py-3 rounded-xl theme-input shadow-sm">
+          </div>
+          <button type="submit" class="w-full bg-gradient-to-r from-emerald-500 to-green-500 text-white py-3 rounded-xl font-semibold shadow-lg hover:from-emerald-600 hover:to-green-600 transition-colors">
+            Enter Dashboard
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Seller Interface -->
+    <section id="seller-interface" class="interface-section hidden">
+      <div class="flex flex-wrap items-center justify-between gap-4 theme-text mb-6">
+        <div class="flex items-center gap-3">
+          
+          <p class="text-sm uppercase tracking-[0.2em] theme-subtext">Seller workspace</p>
+          <h3 class="text-3xl font-semibold">Ticket capture</h3>
+        </div>
+        <div class="flex items-center gap-4">
+          <span id="seller-user-id" class="px-3 py-2 rounded-full theme-pill text-sm"></span>
+          <button id="logout-button" class="theme-ghost-button">Logout</button>
+        </div>
+      </div>
+
+      <div class="grid lg:grid-cols-[1.3fr_1fr] gap-6">
+        <!-- Ticket Form -->
+        <form id="seller-form" class="shell theme-card rounded-2xl p-6">
+          <div class="flex items-center justify-between mb-5">
+            <div>
+              <p class="text-sm uppercase tracking-[0.2em] theme-subtext">New ticket</p>
+              <h4 class="text-xl font-semibold">Capture attendee details</h4>
+            </div>
+            <span class="pill text-xs px-3 py-1 rounded-full">In sync</span>
+          </div>
+          <div class="grid md:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-medium theme-subtext mb-2">Ticket Number</label>
+              <input class="w-full px-4 py-3 rounded-xl theme-input" name="ticketNumber" required title="Ticket Number" placeholder="Enter ticket number">
+            </div>
+            <div>
+              <label class="block text-sm font-medium theme-subtext mb-2">Student Name</label>
+              <input class="w-full px-4 py-3 rounded-xl theme-input" name="studentName" required title="Student Name" placeholder="Enter student name">
+            </div>
+            <div>
+              <label class="block text-sm font-medium theme-subtext mb-2">Student ID</label>
+              <input class="w-full px-4 py-3 rounded-xl theme-input" name="studentId" required title="Student ID" placeholder="Enter student ID">
+            </div>
+            <div>
+              <label class="block text-sm font-medium theme-subtext mb-2">Phone Number</label>
+              <input class="w-full px-4 py-3 rounded-xl theme-input" name="phoneNumber" required title="Phone Number" placeholder="Enter phone number">
+            </div>
+            <div>
+              <label class="block text-sm font-medium theme-subtext mb-2">Email</label>
+              <input type="email" class="w-full px-4 py-3 rounded-xl theme-input" name="email" required title="Email" placeholder="Enter email">
+            </div>
+            <div>
+              <label class="block text-sm font-medium theme-subtext mb-2">Batch</label>
+              <select class="w-full px-4 py-3 rounded-xl theme-input" name="batch" required title="Batch">
+                <option value="">Select Batch</option>
+                <option>201</option>
+                <option>202</option>
+                <option>203</option>
+                <option>211</option>
+                <option>212</option>
+                <option>213</option>
+                <option>221</option>
+                <option>222</option>
+                <option>223</option>
+                <option>231</option>
+                <option>232</option>
+                <option>241</option>
+                <option>242</option>
+                <option>250</option>
+                <option>251</option>
+
+
+              </select>
+            </div>
+            <div>
+              <label class="block text-sm font-medium theme-subtext mb-2">Department</label>
+              <select class="w-full px-4 py-3 rounded-xl theme-input" name="department" required title="Department">
+                <option value="">Select Department</option>
+                <option>English</option>
+                <option>Sociology &amp; Anthropology</option>
+                <option>Journalism &amp; Media Communication</option>
+                <option>Business Administration</option>
+                <option>Law</option>
+                <option>Computer Science &amp; Engineering (CSE)</option>
+                <option>Electrical &amp; Electronic Engineering (EEE)</option>
+                <option>Textile Engineering</option>
+                <option>Software Engineering (SWE)</option>
+                <option>Artificial Intelligence &amp; Data Science (ADS)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-sm font-medium theme-subtext mb-2">Transport Route</label>
+              <select class="w-full px-4 py-3 rounded-xl theme-input" name="transportRoute" required title="Transport Route">
+                <option value="">Select Route</option>
+                <option>Route 1</option>
+                <option>Route 2</option>
+                <option>Route 3</option>
+              </select>
+            </div>
+            <div class="md:col-span-2">
+              <label class="block text-sm font-medium theme-subtext mb-2">Role</label>
+              <select class="w-full px-4 py-3 rounded-xl theme-input" name="role" required title="Role">
+                <option value="Seller">Seller</option>
+                <option value="Admin">Admin</option>
+              </select>
+            </div>
+          </div>
+          <div class="mt-6 flex justify-end">
+            <button class="bg-gradient-to-r from-emerald-500 to-green-500 text-white px-6 py-3 rounded-xl font-semibold shadow-lg hover:from-emerald-600 hover:to-green-600 transition-colors w-full md:w-auto">
+              Save Ticket
+            </button>
+          </div>
+        </form>
+
+        <!-- Seller Table -->
+        <div class="shell theme-card rounded-2xl p-6">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <p class="text-sm uppercase tracking-[0.2em] theme-subtext">Your sales</p>
+              <h4 class="text-xl font-semibold">Recent tickets</h4>
+            </div>
+            <span class="text-xs theme-subtext">Auto-refresh on save</span>
+          </div>
+          <div class="overflow-x-auto rounded-xl border border-slate-100">
+            <table class="min-w-full divide-y divide-slate-200">
+              <thead class="bg-slate-50 text-slate-600">
+                <tr>
+                  <th class="px-3 py-2 text-left">Ticket #</th>
+                  <th class="px-3 py-2 text-left">Name</th>
+                  <th class="px-3 py-2 text-left">ID</th>
+                  <th class="px-3 py-2 text-left">Email</th>
+                  <th class="px-3 py-2 text-left">Phone</th>
+                  <th class="px-3 py-2 text-left">Batch</th>
+                  <th class="px-3 py-2 text-left">Dept</th>
+                  <th class="px-3 py-2 text-left">Route</th>
+                  <th class="px-3 py-2 text-left">Role</th>
+                </tr>
+              </thead>
+              <tbody id="seller-data-table-body" class="bg-white divide-y divide-slate-200 text-slate-700"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Admin Interface -->
+    <section id="admin-interface" class="interface-section hidden">
+      <div class="flex flex-wrap items-center justify-between gap-4 theme-text mb-6">
+        <div class="flex items-center gap-3">
+        
+          <p class="text-sm uppercase tracking-[0.2em] theme-subtext">Admin control</p>
+          <h3 class="text-3xl font-semibold">Festival oversight</h3>
+        </div>
+        <div class="flex items-center gap-4">
+          <span id="admin-user-id" class="px-3 py-2 rounded-full theme-pill text-sm"></span>
+          <button id="admin-logout-button" class="theme-ghost-button">Logout</button>
+        </div>
+      </div>
+
+      <div class="shell theme-card rounded-2xl p-6">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <p class="text-sm uppercase tracking-[0.2em] theme-subtext">All tickets</p>
+            <h4 class="text-xl font-semibold">Manage entries</h4>
+          </div>
+          <span class="text-xs theme-subtext">Edit or remove tickets in-place</span>
+        </div>
+        <div class="overflow-x-auto rounded-xl border border-slate-100">
+          <table class="min-w-full divide-y divide-slate-200">
+            <thead class="bg-slate-50 text-slate-600">
+              <tr>
+                <th class="px-3 py-2 text-left">Ticket #</th>
+                <th class="px-3 py-2 text-left">Name</th>
+                <th class="px-3 py-2 text-left">ID</th>
+                <th class="px-3 py-2 text-left">Email</th>
+                <th class="px-3 py-2 text-left">Phone</th>
+                <th class="px-3 py-2 text-left">Batch</th>
+                <th class="px-3 py-2 text-left">Dept</th>
+                <th class="px-3 py-2 text-left">Route</th>
+                <th class="px-3 py-2 text-left">Role</th>
+                <th class="px-3 py-2 text-left">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="data-table-body" class="bg-white divide-y divide-slate-200 text-slate-700"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Edit Modal -->
+  <div id="edit-modal" class="fixed inset-0 bg-black/60 hidden items-center justify-center p-4 z-50">
+    <div class="theme-modal rounded-2xl p-6 w-full max-w-2xl relative shadow-2xl">
+      <button id="close-modal" class="absolute top-4 right-4 theme-subtext hover:text-emerald-400 text-2xl">&times;</button>
+      <h4 class="text-2xl font-semibold mb-5 text-center">Edit Ticket</h4>
+      <form id="edit-form" class="grid md:grid-cols-2 gap-4">
+        <input type="hidden" id="edit-doc-id">
+        <div>
+          <label class="block text-sm font-medium theme-subtext mb-2">Ticket Number</label>
+          <input class="w-full px-4 py-3 rounded-xl theme-input" id="edit-ticket-number" required title="Ticket Number" placeholder="Enter ticket number">
+        </div>
+        <div>
+          <label class="block text-sm font-medium theme-subtext mb-2">Student Name</label>
+          <input class="w-full px-4 py-3 rounded-xl theme-input" id="edit-student-name" required title="Student Name" placeholder="Enter student name">
+        </div>
+        <div>
+          <label class="block text-sm font-medium theme-subtext mb-2">Student ID</label>
+          <input class="w-full px-4 py-3 rounded-xl theme-input" id="edit-student-id" required title="Student ID" placeholder="Enter student ID">
+        </div>
+        <div>
+          <label class="block text-sm font-medium theme-subtext mb-2" for="edit-phone-number">Phone</label>
+          <input class="w-full px-4 py-3 rounded-xl theme-input" id="edit-phone-number" required placeholder="Enter phone number" title="Phone Number">
+        </div>
+        <div>
+          <label class="block text-sm font-medium theme-subtext mb-2" for="edit-email">Email</label>
+          <input class="w-full px-4 py-3 rounded-xl theme-input" id="edit-email" required placeholder="Enter email address" title="Email Address">
+        </div>
+        <div>
+          <label class="block text-sm font-medium theme-subtext mb-2" for="edit-batch">Batch</label>
+          <select class="w-full px-4 py-3 rounded-xl theme-input" id="edit-batch" required>
+            <option>Summer 2024</option>
+            <option>Spring 2024</option>
+            <option>Fall 2023</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-sm font-medium theme-subtext mb-2">Department</label>
+          <select class="w-full px-4 py-3 rounded-xl theme-input" id="edit-department" required title="Department">
+            <option>English</option>
+            <option>Sociology &amp; Anthropology</option>
+            <option>Journalism &amp; Media Communication</option>
+            <option>Business Administration</option>
+            <option>Law</option>
+            <option>Computer Science &amp; Engineering (CSE)</option>
+            <option>Electrical &amp; Electronic Engineering (EEE)</option>
+            <option>Textile Engineering</option>
+            <option>Software Engineering (SWE)</option>
+            <option>Artificial Intelligence &amp; Data Science (ADS)</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-sm font-medium theme-subtext mb-2" for="edit-transport-route">Transport Route</label>
+          <select class="w-full px-4 py-3 rounded-xl theme-input" id="edit-transport-route" required>
+            <option>Route 1</option>
+            <option>Route 2</option>
+            <option>Route 3</option>
+          </select>
+        </div>
+        <div class="md:col-span-2">
+          <label class="block text-sm font-medium theme-subtext mb-2" for="edit-role">Role</label>
+          <select class="w-full px-4 py-3 rounded-xl theme-input" id="edit-role" required>
+            <option>Seller</option>
+            <option>Admin</option>
+          </select>
+        </div>
+        <div class="md:col-span-2 mt-2">
+          <button class="w-full bg-gradient-to-r from-emerald-500 to-green-500 text-white py-3 rounded-xl font-semibold shadow-lg hover:from-emerald-600 hover:to-green-600 transition-colors">Update Ticket</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="assets/js/app.js" type="module"></script>
+</body>
+</html>
